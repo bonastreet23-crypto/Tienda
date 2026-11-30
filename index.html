@@ -304,6 +304,42 @@ footer .logo{width:64px;height:52px;color:var(--ink)}
 .upi button{min-height:40px;border-radius:10px;border:0;background:var(--ink);color:var(--base);font-weight:700;padding:0 12px}
 .pk2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:900px){.ret{grid-template-columns:minmax(0,1fr);gap:28px}.pk2{grid-template-columns:minmax(0,1fr)}}
+/* Cómo comprar (checkout por WhatsApp explicado en 3 pasos) */
+.hb{background:#E8EAE9;color:#01283D;position:relative;overflow:hidden}
+.hb .wrap{padding-block:56px;display:grid;gap:28px}
+.hb h2{color:#01283D}
+.hb .lead{max-width:620px;color:#01283D;opacity:.85;font-size:16px;line-height:1.5;margin:0}
+.hb ol{list-style:none;margin:0;padding:0;display:grid;gap:22px;position:relative;counter-reset:cc}
+.hb li{position:relative;display:grid;align-content:start;grid-template-columns:52px 1fr;gap:16px;align-items:start}
+.hb .n{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;background:#E8EAE9;border:2px solid #01283D;color:#01283D;position:relative;z-index:1;transition:background .4s,border-color .4s,transform .4s}
+.hb li.on .n{background:#2D6C52;border-color:#2D6C52;color:#E8EAE9;transform:scale(1.06)}
+.hb .tx b{display:block;font-size:18px;margin:4px 0 6px}
+.hb .tx p{margin:0;font-size:15px;line-height:1.45;opacity:.85}
+.hb .rail{position:absolute;left:25px;top:26px;bottom:26px;width:2px;background:#BBC9C3}
+.hb .rail i{position:absolute;inset:0 0 auto 0;height:0;background:#2D6C52;transition:height 1.6s cubic-bezier(.4,0,.2,1)}
+.hb.in .rail i{height:100%}
+.hb .bub{margin-top:12px;display:inline-flex;align-items:center;gap:8px;background:#fff;color:#01283D;border-radius:14px 14px 14px 4px;padding:9px 13px;font-size:13px;font-weight:600;box-shadow:0 6px 18px rgba(1,40,61,.12)}
+.hb .dots{display:inline-flex;gap:3px}.hb .dots i{width:5px;height:5px;border-radius:50%;background:#2D6C52;opacity:.35}
+.hb .chk{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.hb .chk span{font-size:12px;font-weight:700;letter-spacing:.04em;padding:6px 10px;border-radius:999px;border:1px solid #01283D;background:#fff}
+.hb .chk span:before{content:"✓ ";color:#2D6C52}
+.hb .safe{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;border-top:1px solid #BBC9C3;padding-top:22px}
+.hb .safe p{margin:0;font-size:15px;max-width:560px}
+.hb .safe p b{color:#2D6C52}
+@media (min-width:860px){
+ .hb ol{grid-template-columns:repeat(3,1fr);gap:28px}
+ .hb li{grid-template-columns:1fr;gap:14px}
+ .hb .rail{left:26px;right:calc(33.33% - 26px);top:25px;bottom:auto;width:auto;height:2px}
+ .hb .rail i{inset:0 auto 0 0;height:100%;width:0;transition:width 1.6s cubic-bezier(.4,0,.2,1)}
+ .hb.in .rail i{width:100%;height:100%}
+}
+@media (prefers-reduced-motion:no-preference){
+ .hb li{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+ .hb.in li{opacity:1;transform:none}
+ .hb.in li:nth-child(2){transition-delay:.5s}.hb.in li:nth-child(3){transition-delay:1s}
+ .hb .dots i{animation:hbdot 1.2s infinite}.hb .dots i:nth-child(2){animation-delay:.2s}.hb .dots i:nth-child(3){animation-delay:.4s}
+ @keyframes hbdot{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+}
 </style>
 
 <div class="top full"><div class="wrap cap"><span>Envío gratis desde $125.000</span><i class="dot"></i><span>12% OFF por transferencia</span><i class="dot"></i><span>Mayorista desde 3 unidades</span></div></div>
@@ -387,6 +423,17 @@ footer .logo{width:64px;height:52px;color:var(--ink)}
   <div><b class="cap">Stock real</b><span>Lo que ves, hay. Por talle.</span></div>
 </div></section>
 
+<section class="hb full" id="comocomprar"><div class="wrap">
+  <div><div class="cap" style="color:#2D6C52">Cómo comprar</div>
+  <h2>Comprar es <span class="sc">simple.</span></h2></div>
+  <p class="lead">Cerramos los pedidos por WhatsApp a propósito: antes de que pagues, una persona revisa tu pedido con vos para que te llegue justo lo que querés.</p>
+  <ol><div class="rail" aria-hidden="true"><i></i></div>
+    <li><div class="n">1</div><div class="tx"><b>Armá tu pedido</b><p>Elegí prendas, talles y combos y sumalos al carrito.</p></div></li>
+    <li><div class="n">2</div><div class="tx"><b>Envialo por WhatsApp</b><p>Un toque y se abre el chat con tu pedido ya escrito.</p><div class="bub" aria-hidden="true">Hola Bona, quiero este pedido <span class="dots"><i></i><i></i><i></i></span></div></div></li>
+    <li><div class="n">3</div><div class="tx"><b>Lo chequeamos con vos</b><p>Confirmamos el stock, te asesoramos con talles y medidas y resolvemos tus dudas antes de completar la compra.</p><div class="chk"><span>Stock</span><span>Talle</span><span>Medidas</span></div></div></li>
+  </ol>
+  <div class="safe"><p><b>No pagás nada hasta confirmar.</b> Recién ahí elegís transferencia (12% OFF) o tarjeta y coordinamos envío o retiro.</p><a class="btn" href="#productos">Empezá tu pedido</a></div>
+</div></section>
 <section class="sec" id="productos"><div class="wrap">
   <div class="cap" style="color:var(--green)">Productos</div>
   <h2>Lo que hay <span class="sc">ahora.</span></h2>
@@ -454,7 +501,7 @@ footer .logo{width:64px;height:52px;color:var(--ink)}
   <div class="trust"><div><b>12% OFF por transferencia</b>El precio principal ya lo tiene. Con tarjeta se suma el recargo.</div><div><b>Más llevás, menos pagás</b>3, 10 o 20 unidades: 15%, 23% o 32% OFF.</div><div><b>Envío gratis desde $125.000</b>A todo el país. En San Juan, moto mensajería en el día.</div><div><b>Stock real por talle</b>Lo que ves es lo que hay en el showroom.</div></div>
   <div class="faq" style="margin-top:28px;max-width:760px">
     <div class="cap" style="color:var(--green);margin-bottom:6px">Preguntas frecuentes</div>
-    <details><summary>¿Cómo compro?</summary><p>Armás el carrito, tocás "Enviar pedido por WhatsApp" y se abre el chat con tu pedido listo. Te pasamos los datos de pago y coordinamos el envío.</p></details>
+    <details><summary>¿Cómo compro?</summary><p>Armás el carrito, tocás "Enviar pedido por WhatsApp" y se abre el chat con tu pedido listo. Chequeamos el stock, te asesoramos con talles y medidas y resolvemos tus dudas. No pagás nada hasta confirmar: recién ahí te pasamos los datos de pago y coordinamos envío o retiro.</p></details>
     <details><summary>¿Los combos y los packs se suman al descuento por cantidad?</summary><p>No. El precio del combo es final, siempre por transferencia o efectivo. El descuento de 3, 10 y 20 unidades aplica solo a las prendas sueltas: los combos y los packs tienen su propio precio y no se suman a ese descuento (ni cuentan como unidades para llegar a 3, 10 o 20).</p></details>
     <details><summary>¿Puedo retirar en San Juan?</summary><p>Sí. En San Juan: Suipacha 4027 (oeste), Rivadavia, de lunes a viernes de 9 a 18. En CABA: punto de retiro en Caballito.</p></details>
     <details><summary>¿Qué es mayorista?</summary><p>Comprás desde 3 unidades con descuento por cantidad. Para listas completas, mirá la web mayorista.</p></details>
@@ -913,4 +960,8 @@ hero();chips();grid();comboUI();packUI();calc();reviews();tick();setInterval(tic
 (()=>{try{const q=new URLSearchParams(location.search),p=q.get("p");if(p&&byId(p))openPdp(p);else if(q.get("v")==="combos"){const e=document.getElementById("combos");e&&e.scrollIntoView()}}catch(e){}})();
 $("#wa").addEventListener("click",()=>{if(units()>0)TRK("InitiateCheckout",{value:sub(),currency:"ARS",num_items:units()})});
 $("#copy").addEventListener("click",()=>{if(units()>0)TRK("InitiateCheckout",{value:sub(),currency:"ARS",num_items:units()})});
+(function(){var c=document.getElementById('comocomprar');if(!c)return;var li=c.querySelectorAll('li');
+function go(){c.classList.add('in');li.forEach(function(e,i){setTimeout(function(){e.classList.add('on')},300+i*550)})}
+if(!('IntersectionObserver' in window)){go();return}
+var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){go();o.disconnect()}},{threshold:.3});o.observe(c)})();
 </script>
