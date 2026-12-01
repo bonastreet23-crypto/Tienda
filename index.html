@@ -363,7 +363,7 @@ footer .logo{width:64px;height:52px;color:var(--ink)}
       <button class="vt" type="button" data-ptgo="pileta"><span class="ph"><img src="img/hero/tile-ojotas.jpg" alt="Short NBA y ojotas" loading="lazy"></span><span class="vb"><b>Short NBA + ojotas</b><span class="pr">$25.000</span></span></button>
       <button class="vt" type="button" data-ptgo="rem3"><span class="ph"><img src="img/hero/tile-rem3.jpg" alt="Remeras Bona Street" loading="lazy"></span><span class="vb"><b>Pack 3 remeras</b><span class="pr">$55.000</span></span></button>
       <button class="vt" type="button" data-ptgo="ber2"><span class="ph"><img src="img/hero/tile-ber2.jpg" alt="Bermudas jogging básicas gris, chocolate y negra" loading="lazy"></span><span class="vb"><b>2 bermudas jogging básicas</b><span class="pr">$29.999</span></span></button>
-      <button class="vt w" type="button" data-ptgo="mallas2"><span class="ph"><img src="img/hero/mallas-band.jpg" alt="Mallas surfer Billabong" loading="lazy"><span class="vtag" style=background:var(--navy)>Nuevo</span></span><span class="vb"><small class="cap">Mallas surfer</small><b>Llevá 2</b><span class="pr">$45.000</span><small>Una $24.000 · malla + remera $38.999</small></span></button>
+      <button class="vt w" type="button" data-ptgo="mallas2"><span class="ph"><img src="img/hero/mallas-band.jpg" alt="Mallas surfer Billabong" loading="lazy"><span class="vtag" style=background:var(--navy)>Nuevo</span></span><span class="vb"><small class="cap">Mallas surfer</small><b>Llevá 2</b><span class="pr">$40.000</span><small>Una $24.000 · malla + remera $38.999</small></span></button>
       <button class="vt w" type="button" data-cgo="2"><span class="ph"><img src="img/hero/tile-denim.jpg" alt="Bermudas baggy de jean" loading="lazy"></span><span class="vb"><small class="cap">Combo denim</small><b>Bermuda de jean + remera</b><span class="pr">$53.500</span><small>2 bermudas de jean $60.000</small></span></button>
   </div>
   <p class="note" style="color:var(--support);margin-top:14px">Precios por transferencia o efectivo. Elegís modelo y talle de cada prenda y cerrás por WhatsApp.</p>
@@ -728,8 +728,8 @@ const PACKTYPES=[
  {n:"2 bermudas de jean · $60.000",f:d=>inCombo(d,COMBOS[2]),fixed:60000,tag:"Pack ×2 jean",k:"jean2"},
  {n:"2 bermudas jogging",f:d=>inCombo(d,COMBOS[0])},
  {n:"2 baggys o joggings",f:d=>d.cat==="Baggys y joggings"},
- {n:"2 shorts importados · $55.000",f:d=>d.sub==="Short Diamond Importado",fixed:55000,tag:"Combo ×2 shorts"},   /* solo DIA (importados), no los NBA */
- {n:"2 mallas surfer · $45.000",f:d=>d.sub==="Mallas",fixed:45000,tag:"Pack ×2 mallas",k:"mallas2"},
+ {n:"2 shorts importados · $53.500",f:d=>d.sub==="Short Diamond Importado",fixed:53500,tag:"Combo ×2 shorts"},   /* solo DIA (importados), no los NBA */
+ {n:"2 mallas surfer · $40.000",f:d=>d.sub==="Mallas",fixed:40000,tag:"Pack ×2 mallas",k:"mallas2"},
  {n:"Malla + remera · $38.999",f:d=>d.sub==="Mallas",fb:d=>d.cat==="Remeras"&&!/Morley/i.test(d.name),fixed:38999,tag:"Malla + remera",lab:"Combo verano",k:"mallaremera",g:"combo"},
  {n:"2 zapatillas · $90.000",f:d=>d.sub==="Zapatillas",fixed:90000,tag:"Pack ×2 zapas + medias 3/4 de regalo",k:"zapas2"},
  {n:"2 ojotas · $29.999",f:d=>d.sub==="Ojotas",fixed:29999,tag:"Pack ×2 ojotas",k:"ojotas2"},
@@ -738,7 +738,7 @@ const PACKTYPES=[
  {n:"Remera + 2 bermudas · $42.300",f:d=>d.cat==="Remeras"&&d.cmb&&!/Morley/i.test(d.name),fb:d=>/^Bermuda jogging bassic/i.test(d.name),fc:d=>/^Bermuda jogging bassic/i.test(d.name),fixed:42300,tag:"Combo remera + 2 bermudas",lab:"Combo verano",k:"rem2ber",g:"combo"},
  {n:"Remera NBA + short NBA · $25.000",f:d=>/^(NBA Bassic|NK Bassic|J-Air Bassic)/.test(d.name),fb:d=>d.sub==="Short NBA",fixed:25000,tag:"Combo NBA",lab:"Combo verano",k:"nba",g:"combo"},
  {n:"Short NBA + ojotas · $25.000",f:d=>d.sub==="Short NBA",fb:d=>d.sub==="Ojotas",fixed:25000,tag:"Combo short + ojotas",lab:"Combo verano",k:"pileta",g:"combo"}
-];   /* 27/11/2026 Luchi: zapas $50.000 (2 x $90.000, medias 3/4 de regalo), ojotas $18.500 (2 x $29.999), jean $35.000 (2 x $60.000), combos NBA y short + ojotas $25.000 */   /* 27/11/2026: mallas surfer $24.000 c/u, 2 x $40.000 (01/12: 2 x $45.000), malla + remera $38.999 (Luchi) */
+];   /* 27/11/2026 Luchi: zapas $50.000 (2 x $90.000, medias 3/4 de regalo), ojotas $18.500 (2 x $29.999), jean $35.000 (2 x $60.000), combos NBA y short + ojotas $25.000 */   /* 27/11/2026: mallas surfer $24.000 c/u, 2 x $40.000 (01/12: vuelve a 2 x $40.000; importados 2 x $53.500), malla + remera $38.999 (Luchi) */
 let pt=0,pc={a:null,b:null};
 const pool=k=>{const t=PACKTYPES[pt];return DATA.filter((k==="b"&&t.fb)||(k==="c"&&(t.fc||t.fb))||t.f).sort((x,y)=>y.ph.length-x.ph.length)};
 const slots=()=>PACKTYPES[pt].fc?["a","b","c"]:["a","b"];   /* combos de 3 prendas (remera + 2 bermudas) */
