@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Rifa de la mano de Bona Street para viajar a la Copa Argentina de Beach Handball. Elegí tus números y reservalos por WhatsApp.">
+<meta property="og:title" content="Rifa de la mano de Bona Street"><meta property="og:description" content="Ayudame a viajar a la Copa Argentina de Beach Handball. 5 premios, 100 números a $4.000.">
+<meta property="og:image" content="img/af1-nocta.jpg">
+<style>img{max-width:100%}[hidden]{display:none!important}body{margin:0}</style>
+<title>Rifa Bona Street</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: landing tipo e-commerce. Hero morado con videos, precios, premios con fotos, tablero de 100 números, barra de carrito fija abajo que abre WhatsApp. */
+:root{
+  --bg:#F7F5FB; --surface:#fff; --fg:#1B1230; --muted:#5E5873; --line:#DAD4E6;
+  --purple:#5B2A86; --purple-ink:#fff; --purple-soft:#ECE4F6; --green:#2D6C52; --green-soft:#DCEBE4; --navy:#01283D; --mist:#E8EAE9;
+  --display:'Barlow Condensed','Arial Narrow',Impact,sans-serif; --body:'Inter',system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#130C1F;--surface:#1E1530;--fg:#F2EEF8;--muted:#B3AAC6;--line:#3A2D52;--purple:#9D6FD6;--purple-ink:#140A22;--purple-soft:#2B1D44;--green:#6FBF9B;--green-soft:#17382B;--navy:#BBC9C3;--mist:#2A2438;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#130C1F;--surface:#1E1530;--fg:#F2EEF8;--muted:#B3AAC6;--line:#3A2D52;--purple:#9D6FD6;--purple-ink:#140A22;--purple-soft:#2B1D44;--green:#6FBF9B;--green-soft:#17382B;--navy:#BBC9C3;--mist:#2A2438;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;margin:0;padding-bottom:110px}
+.in{max-width:760px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:2rem;font-weight:800;margin-bottom:14px}
+section{padding-top:38px}
+.top{background:#3D1A5C;color:#fff;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.top img{height:56px;width:auto;display:block;filter:brightness(0) invert(1)}
+.top a{color:#fff;font-weight:600;font-size:.9rem;text-decoration:none;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:7px 14px}
+.hero{background:var(--purple);color:#fff;padding-block:28px 30px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero{background:#2B1458}}
+:root[data-theme="dark"] .hero{background:#2B1458}
+.kicker{font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:clamp(1.05rem,4vw,1.35rem);font-weight:700;margin:4px 0 8px;letter-spacing:.12em}
+.hero .sub{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,11vw,4.4rem);line-height:.98;text-transform:uppercase;letter-spacing:.04em;opacity:.9;margin-bottom:10px}
+.hero p{font-size:.98rem}
+.rifan{margin:14px 0 0;font-family:var(--display);font-weight:700;font-size:1.35rem;text-transform:uppercase;letter-spacing:.03em}
+.hero p{margin:0;max-width:44ch;font-size:1.05rem}
+.cta{display:inline-block;margin-top:18px;background:#fff;color:#3D1A5C;font:700 1.05rem var(--body);padding:14px 22px;border-radius:14px;text-decoration:none}
+.vids{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px}
+.vids figure{margin:0;flex:0 0 min(60%,250px);scroll-snap-align:start}
+.vids video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;border-radius:14px;display:block}
+.vids figcaption{font-size:.82rem;opacity:.85;margin-top:6px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.pill{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.pill .big{font-family:var(--display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--purple)}
+.pill .sm{color:var(--muted);font-size:.9rem;margin-top:4px}
+.prizes{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.prizes li{display:grid;grid-template-columns:auto 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;align-items:center}
+.pics{display:flex;gap:6px;align-items:center;background:var(--purple-soft);border-radius:12px;padding:6px;min-height:92px}
+.pics img{height:84px;width:auto;max-width:96px;object-fit:contain;border-radius:8px}
+.pics .ph{height:80px;width:80px;display:grid;place-items:center;text-align:center;font-size:.7rem;color:var(--muted);line-height:1.2}
+.rk{font-family:var(--display);font-weight:800;color:var(--purple);font-size:1.6rem;line-height:1}
+.prizes strong{display:block;font-weight:600}
+.prizes span{color:var(--muted);font-size:.9rem}
+.float{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 2px}
+.float img{height:clamp(78px,20vw,108px);width:auto;margin:-4px -6px;filter:drop-shadow(0 6px 8px rgba(40,10,70,.25));transform:rotate(var(--r,0deg))}
+.float img:nth-child(4n+1){--r:-6deg}.float img:nth-child(4n+2){--r:4deg}.float img:nth-child(4n+3){--r:-3deg}.float img:nth-child(4n){--r:7deg}
+.looks{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.looks img{flex:0 0 min(52%,230px);aspect-ratio:2/3;object-fit:cover;border-radius:14px;scroll-snap-align:start;background:var(--mist)}
+.stats{color:var(--muted);margin-bottom:12px;font-size:.95rem}
+.stats b{color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}
+.n{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:600 1.05rem var(--body);font-variant-numeric:tabular-nums;cursor:pointer;padding:0}
+.n:hover{border-color:var(--purple)}
+.n.sel{background:var(--purple);color:var(--purple-ink);border-color:var(--purple)}
+.n.out{background:var(--mist);color:var(--muted);border-style:dashed;cursor:not-allowed;text-decoration:line-through}
+:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.tools{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{font:700 1rem var(--body);min-height:46px;padding:0 18px;border-radius:12px;border:1.5px solid var(--purple);background:transparent;color:var(--purple);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.pay{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:6px}
+.pay .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pay b{font-weight:600}
+.rules{margin:0;padding-left:1.1rem;display:grid;gap:8px}
+.ig{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:16px;padding:18px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ig{background:#0C1C2A;color:#F2EEF8}}
+:root[data-theme="dark"] .ig{background:#0C1C2A;color:#F2EEF8}
+.ig b{font-family:var(--display);font-size:1.7rem;text-transform:uppercase}
+.ig a{background:#fff;color:#01283D;font-weight:700;border-radius:12px;padding:12px 18px;text-decoration:none}
+.foot{margin-top:28px;color:var(--muted);font-size:.85rem}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:10}
+.bar .w{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.bar .t{min-width:0;font-size:.9rem;color:var(--muted)}
+.bar .t b{display:block;font-family:var(--display);font-size:1.6rem;color:var(--purple);line-height:1}
+.bar .go{background:#1FA855;color:#fff;border:0;font:700 1rem var(--body);min-height:50px;padding:0 20px;border-radius:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+.bar .go[aria-disabled=true]{background:var(--mist);color:var(--muted);pointer-events:none}
+</style></head><body>
+<div class="top"><div class="in"><img src="img/logo.png" alt="Bona Street"><a id="ig1" href="#" target="_blank" rel="noopener">Ver perfil</a></div></div>
+<header class="hero"><div class="in">
+  <div class="kicker">Sorteo 1/1 · 5 premios</div>
+  <h1>Rifa de la mano de Bona Street</h1>
+  <p class="sub" style="margin:0 0 14px">Ayudame a viajar a la Copa Argentina de Beach Handball</p>
+  <p>La Copa Argentina se juega del 21 al 24 de enero en Necochea. Con esta rifa costeo los gastos de traslado, para poder jugar el torneo con el equipo de la Municipalidad de Quilmes.</p>
+  <a class="cta" href="#numeros">Elegir mis números</a>
+  <div class="vids">
+    <figure><video controls playsinline preload="metadata" poster="poster-1.jpg" src="video-1.mp4"></video><figcaption>Arena 1000 CABA · enero 2026</figcaption></figure>
+    <figure><video controls playsinline preload="metadata" poster="poster-2.jpg" src="video-2.mp4"></video><figcaption>Arena 1000 CABA · enero 2026</figcaption></figure>
+  </div>
+</div></header>
+
+<main class="in">
+<section><h2>Cuánto sale</h2>
+  <div class="price">
+    <div class="pill"><div class="big" id="p1"></div><div class="sm">cada número</div></div>
+    <div class="pill"><div class="big" id="pt"></div><div class="sm">números en total</div></div>
+    <div class="pill"><div class="big">5</div><div class="sm">ganadores, 1 premio cada uno</div></div>
+  </div>
+</section>
+
+<section><h2>Se rifan prendas de Bona Street</h2>
+  <div class="float"><img src="img/nk.webp" alt="Prenda Bona Street" loading="lazy"><img src="img/wales-rosa.webp" alt="Prenda Bona Street" loading="lazy"><img src="img/d-rojo.webp" alt="Prenda Bona Street" loading="lazy"><img src="img/jog-negra.webp" alt="Prenda Bona Street" loading="lazy"><img src="img/jair.webp" alt="Prenda Bona Street" loading="lazy"><img src="img/camo.webp" alt="Prenda Bona Street" loading="lazy"><img src="img/hawk.webp" alt="Prenda Bona Street" loading="lazy"><img src="img/d-negro.webp" alt="Prenda Bona Street" loading="lazy"><img src="img/mysouis.webp" alt="Prenda Bona Street" loading="lazy"><img src="img/classic.webp" alt="Prenda Bona Street" loading="lazy"><img src="img/flight.webp" alt="Prenda Bona Street" loading="lazy"><img src="img/wales-beige.webp" alt="Prenda Bona Street" loading="lazy"><img src="img/jog-gris.webp" alt="Prenda Bona Street" loading="lazy"><img src="img/crtz.webp" alt="Prenda Bona Street" loading="lazy"><img src="img/d-blanco.webp" alt="Prenda Bona Street" loading="lazy"><img src="img/benin.webp" alt="Prenda Bona Street" loading="lazy"><img src="img/crema.webp" alt="Prenda Bona Street" loading="lazy"><img src="img/cuello-v.webp" alt="Prenda Bona Street" loading="lazy"><img src="img/jog-choco.webp" alt="Prenda Bona Street" loading="lazy"><img src="img/ralph-lyon.webp" alt="Prenda Bona Street" loading="lazy"></div>
+</section>
+
+<section><h2>Los 5 premios</h2>
+  <ol class="prizes">
+    <li><div class="pics"><img src="img/af1-nocta.jpg" alt="Zapatillas" style="max-width:150px"></div><div><span class="rk">1° premio</span><strong>Unas zapatillas a elección</strong><span>Foto ilustrativa. Modelo y talle a coordinar con quien gane, según stock</span></div></li>
+    <li><div class="pics"><img src="img/jog-negra.webp" alt="Bermuda jogging Bassic"><img src="img/wales-beige.webp" alt="Remera Wales"></div><div><span class="rk">2° premio</span><strong>Bermuda jogging Bassic + remera</strong></div></li>
+    <li><div class="pics"><img src="img/jair.webp" alt="Remera J-Air Bassic"><img src="img/d-rojo.webp" alt="Short NBA"></div><div><span class="rk">3° premio</span><strong>Remera J-Air Bassic + short NBA</strong></div></li>
+    <li><div class="pics"><img src="img/jog-negra.webp" alt="Bermuda jogging Bassic"><img src="img/d-negro.webp" alt="Short NBA"></div><div><span class="rk">4° premio</span><strong>Bermuda jogging Bassic + short NBA</strong></div></li>
+    <li><div class="pics"><img src="img/d-rojo.webp" alt="Short NBA"><img src="img/d-negro.webp" alt="Short NBA"></div><div><span class="rk">5° premio</span><strong>2 shorts NBA</strong></div></li>
+  </ol>
+  <div class="foot">Las fotos son ilustrativas. Los colores y talles se acuerdan con quien gane.</div>
+</section>
+
+
+
+<section id="numeros"><h2>Elegí tus números</h2>
+  <div class="stats" id="stats"></div>
+  <div class="grid" id="grid"></div>
+  <div class="tools"><button class="btn" id="rand" type="button">Sorprendeme con uno</button><button class="btn" id="clear" type="button">Borrar selección</button></div>
+</section>
+
+<section><h2>Cómo se paga</h2>
+  <div class="pay">
+    <div>1. Elegís tus números y tocás <b>Reservar por WhatsApp</b>.</div>
+    <div>2. Te confirmo que estén libres y te los reservo.</div>
+    <div>3. Transferís y me mandás el comprobante.</div>
+    <hr style="border:0;border-top:1px solid var(--line);width:100%">
+    <div class="row"><span>Alias</span><b id="alias"></b></div>
+    <div class="row"><span>CBU</span><b id="cbu"></b></div>
+    <div class="row"><span>Banco</span><b>Naranja X · Caja de ahorro en pesos</b></div>
+    <div class="row"><span>Titular</span><b>Alba Lucía Segovia Noguera</b></div>
+    <div class="row"><span>CUIL</span><b>27-50015658-4</b></div>
+    <div class="tools"><button class="btn" id="cpalias" type="button">Copiar alias</button><button class="btn" id="cpcbu" type="button">Copiar CBU</button></div>
+  </div>
+</section>
+
+<section><h2>Reglas</h2>
+  <ul class="rules">
+    <li>Hay 100 números. El 1/1 se sortea entre los números vendidos y siempre salen 5 ganadores, del 1° al 5° premio.</li>
+    <li>Nadie puede ganar más de un premio: cada número gana uno solo.</li>
+    <li>Retiro en el showroom de San Juan o entrega en CABA. Si el ganador está en otro lugar, el envío corre por su cuenta.</li>
+  </ul>
+</section>
+
+<section><div class="ig"><div><b>Seguinos en Instagram</b><div style="opacity:.85;font-size:.95rem;margin-top:4px">Bona Street: ropa urbana y deportiva para todo el país, minorista y mayorista desde 3 unidades.</div></div><a id="ig2" href="#" target="_blank" rel="noopener">Ver perfil</a></div>
+  <div class="foot">Rifa a beneficio del viaje a la Copa Argentina, en asociación con Bona Street.</div>
+</section>
+</main>
+
+<div class="bar"><div class="w"><div class="t"><b id="tot">$0</b><span id="cnt">Elegí al menos un número</span></div><a class="go" id="go" href="#" aria-disabled="true" target="_blank" rel="noopener">Reservar por WhatsApp</a></div></div>
+
+<script>
+/* Config: lo único que hay que tocar para cambiar precios o datos. */
+const CFG={total:100,price:4000,wa:"5492644719344",alias:"LUCIASEGOVIA12",cbu:"4530000800012427776628",ig:"https://www.instagram.com/bonastreet_/"};
+const $=id=>document.getElementById(id), fmt=n=>"$"+n.toLocaleString("es-AR");
+const cost=k=>k*CFG.price;
+let taken=new Set(), sel=new Set();
+$("p1").textContent=fmt(CFG.price);$("pt").textContent=CFG.total;$("alias").textContent=CFG.alias;$("cbu").textContent=CFG.cbu;
+for(const [id,v] of [["cpalias",CFG.alias],["cpcbu",CFG.cbu]])$(id).onclick=async e=>{try{await navigator.clipboard.writeText(v);e.target.textContent="¡Copiado!"}catch(x){e.target.textContent=v}};
+$("ig1").href=CFG.ig;$("ig2").href=CFG.ig;
+const g=$("grid");
+for(let i=1;i<=CFG.total;i++){const b=document.createElement("button");b.type="button";b.className="n";b.textContent=i;b.dataset.n=i;g.appendChild(b)}
+g.addEventListener("click",e=>{const b=e.target.closest(".n");if(!b)return;const n=+b.dataset.n;if(taken.has(n))return;sel.has(n)?sel.delete(n):sel.add(n);draw()});
+function draw(){
+  for(const b of g.children){const n=+b.dataset.n;b.className="n"+(taken.has(n)?" out":"")+(sel.has(n)?" sel":"");b.disabled=taken.has(n);b.setAttribute("aria-pressed",sel.has(n))}
+  $("stats").innerHTML="<b>"+(CFG.total-taken.size)+"</b> libres de "+CFG.total;
+  const k=sel.size,list=[...sel].sort((a,b)=>a-b);
+  $("tot").textContent=fmt(cost(k));
+  $("cnt").textContent=k?(k===1?"Número ":"Números ")+list.join(", "):"Elegí al menos un número";
+  const go=$("go");
+  if(k){
+    const msg="Hola Luchi! Quiero reservar "+(k===1?"el número ":"los números ")+list.join(", ")+" de la rifa de Bona Street ("+k+(k===1?" número":" números")+" = "+fmt(cost(k))+"). ¿Me confirmás que estén libres para transferirte?";
+    go.href="https://wa.me/"+CFG.wa+"?text="+encodeURIComponent(msg);go.setAttribute("aria-disabled","false");
+  }else{go.href="#";go.setAttribute("aria-disabled","true")}
+}
+$("clear").onclick=()=>{sel.clear();draw()};
+$("rand").onclick=()=>{const f=[];for(let i=1;i<=CFG.total;i++)if(!taken.has(i)&&!sel.has(i))f.push(i);if(f.length){const a=new Uint32Array(1);crypto.getRandomValues(a);sel.add(f[a[0]%f.length]);draw()}};
+draw();
+fetch("numeros.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{taken=new Set(j.tomados||[]);for(const n of [...sel])if(taken.has(n))sel.delete(n);draw()}).catch(()=>{});
+</script>
+
+</body></html>
