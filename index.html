@@ -1046,7 +1046,7 @@ async function aplicarCupon(){
     const r=await fetch("cupones.json?t="+Date.now(),{cache:"no-store"}),j=await r.json(),h=await sha(code);
     const c=j.c.find(x=>x.h===h&&x.activo!==false);
     const hoy=new Date().toISOString().slice(0,10);
-    if(!c||(c.vence&&hoy>c.vence)){CUP=null;m.textContent="Ese cupón no existe o ya venció.";render();return}
+    if(!c||(c.vence&&hoy>c.vence)||(c.hasta&&Date.now()>Date.parse(c.hasta))){CUP=null;m.textContent="Ese cupón no existe o ya venció.";render();return}
     if(listTotal()<(c.min||0)){CUP=Object.assign({code},c);m.textContent=`Cupón válido desde ${money(c.min)} de compra. Sumá productos para activarlo.`;render();return}
     CUP=Object.assign({code},c);
     m.textContent=c.t==="total"?`Cupón ${code}: ${c.v}% OFF en toda tu compra.`:c.t==="pct"?`Cupón ${code}: ${c.v}% OFF en prendas sueltas${c.acum?" (se suma a la escala)":" (rige el mayor entre el cupón y la escala)"}.`:`Cupón ${code}: ${money(c.v)} de descuento.`;
