@@ -833,7 +833,7 @@ const PACKTYPES=[
  {n:"2 bermudas jogging",f:d=>inCombo(d,COMBOS[0])},
  {n:"2 baggys o joggings",f:d=>d.cat==="Baggys y joggings"},
  {n:"2 shorts importados · $53.500",f:d=>d.sub==="Short Diamond Importado",fixed:53500,tag:"Combo ×2 shorts"},   /* solo DIA (importados), no los NBA */
- {n:"2 mallas surfer · $45.000",f:d=>d.sub==="Mallas",fixed:45000,tag:"Pack ×2 mallas",k:"mallas2"},
+ {n:"Combo 2 mallas · $45.000",f:d=>d.sub==="Mallas",fixed:45000,tag:"Combo 2 mallas",lab:"Promo mallas",k:"mallas2",g:"combo"},
  {n:"Malla + remera · $38.999",f:d=>d.sub==="Mallas",fb:d=>d.cat==="Remeras"&&!/Morley/i.test(d.name),fixed:38999,tag:"Malla + remera",lab:"Combo verano",k:"mallaremera",g:"combo"},
  {n:"2 zapatillas · $90.000",f:d=>d.sub==="Zapatillas",fixed:90000,tag:"Pack ×2 zapas + medias 3/4 de regalo",k:"zapas2"},
  {n:"2 ojotas · $29.999",f:d=>d.sub==="Ojotas",fixed:29999,tag:"Pack ×2 ojotas",k:"ojotas2"},
