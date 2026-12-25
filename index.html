@@ -1049,7 +1049,8 @@ async function aplicarCupon(){
     if(!c||(c.vence&&hoy>c.vence)||(c.hasta&&Date.now()>Date.parse(c.hasta))){CUP=null;m.textContent="Ese cupón no existe o ya venció.";render();return}
     if(listTotal()<(c.min||0)){CUP=Object.assign({code},c);m.textContent=`Cupón válido desde ${money(c.min)} de compra. Sumá productos para activarlo.`;render();return}
     CUP=Object.assign({code},c);
-    m.textContent=c.t==="total"?`Cupón ${code}: ${c.v}% OFF en toda tu compra.`:c.t==="pct"?`Cupón ${code}: ${c.v}% OFF en prendas sueltas${c.acum?" (se suma a la escala)":" (rige el mayor entre el cupón y la escala)"}.`:`Cupón ${code}: ${money(c.v)} de descuento.`;
+    if(c.t==="pct"&&!loose()){m.textContent=`Cupón ${code}: aplica solo a prendas sueltas, no a combos ni packs. Sumá una prenda suelta para usarlo.`;render();return}
+    m.textContent=c.t==="total"?`Cupón ${code}: ${c.v}% OFF en toda tu compra.`:c.t==="pct"?`Cupón ${code}: ${c.v}% OFF en prendas sueltas. No aplica a combos ni packs${c.acum?"; se suma a la escala":"; si llevás 3 o más rige el mayor descuento"}.`:`Cupón ${code}: ${money(c.v)} de descuento.`;
     render();
   }catch(e){CUP=null;m.textContent="No pudimos validar el cupón ahora. Probá de nuevo en un rato."}
 }
