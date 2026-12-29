@@ -7,7 +7,7 @@ import json,glob,sys,os,datetime
 src,out=sys.argv[1],sys.argv[2]
 cat=json.load(open(os.path.join(os.path.dirname(os.path.abspath(out)),"catalogo.json")))
 RESERVADOS={"MAL-002|38"}   # 16/12/2026: señada (V-0056), mostrar sin stock hasta que se cobre o se libere
-PR_PAUSA=("BER-025","BER-026","BER-028","BER-030","BER-031")  # 29/12: precio $20.000 en borrador hasta el OK de Luchi
+PR_PAUSA=()
 EXCLUIR={"DIA-015"}   # 27/10/2026 Luchi: duplicado del negro con detalles flúor (DIA-004)
 pub,base=set(cat["publicados"]),cat["precios"]
 s,pr,nuevos={},{},[]
